@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Premium Catering | Maa Saheb Events & Ganu's Kitchen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #f0ede8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Premium Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        h1, h2, h3, .elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold {
+            color: #d4af37;
+        }
+        .gold-bg {
+            background: #d4af37;
+        }
+        .border-gold {
+            border-color: #d4af37;
+        }
+
+        /* ========= HOMEPAGE - FULLSCREEN PREMIUM HERO ========= */
+        .homepage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.75) 100%), url('https://images.pexels.com/photos/6746870/pexels-photo-6746870.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .homepage.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .hero-content {
+            text-align: center;
+            max-width: 90%;
+            padding: 2rem;
+            backdrop-filter: blur(0px);
+            animation: fadeUp 0.9s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .main-heading {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, #fff 30%, #d4af37 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .subheading {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            color: #e0d6b5;
+        }
+        .btn-group {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        /* Glassmorphism outline buttons */
+        .premium-btn {
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(212, 175, 55, 0.7);
+            border-radius: 60px;
+            padding: 1rem 2.2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .premium-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212,175,55,0.4), 0 8px 20px rgba(0,0,0,0.3);
+            color: #ffea9e;
+        }
+
+        /* Brand Sections */
+        .brand-section {
+            display: none;
+            background: #0c0c0c;
+            min-height: 100vh;
+        }
+        .brand-section.active {
+            display: block;
+            animation: sectionFade 0.5s ease;
+        }
+        @keyframes sectionFade {
+            from { opacity: 0; transform: translateX(8px);}
+            to { opacity: 1; transform: translateX(0);}
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Back Button */
+        .back-home {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .back-home:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Hero inside brand */
+        .brand-hero {
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center 30%;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .brand-hero-overlay {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            padding: 2.5rem;
+            border-radius: 40px;
+            width: 85%;
+        }
+        .brand-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        /* About */
+        .about-card {
+            background: rgba(20, 20, 28, 0.8);
+            backdrop-filter: blur(4px);
+            border-left: 4px solid #d4af37;
+            padding: 2rem;
+            border-radius: 28px;
+            margin: 2rem 0;
+            line-height: 1.6;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2rem;
+            margin: 2.5rem 0 1.2rem;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        /* ========= SERVICES: SIMPLE TEXT LIST ========= */
+        .services-pure-list {
+            background: #111216;
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin: 1rem 0;
+            border: 1px solid #2a2a2a;
+        }
+        .service-cat {
+            margin-bottom: 2rem;
+        }
+        .service-cat h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            border-left: 3px solid #d4af37;
+            padding-left: 1rem;
+        }
+        .simple-list {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        .simple-list li {
+            font-size: 1rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            font-weight: 400;
+            color: #ddd8cc;
+        }
+        .simple-list li::before {
+            content: "▹";
+            color: #d4af37;
+            font-size: 1rem;
+        }
+        .numbered-marathi {
+            list-style: none;
+            counter-reset: marathi-counter;
+            padding-left: 0.5rem;
+        }
+        .numbered-marathi li {
+            counter-increment: marathi-counter;
+            margin-bottom: 0.7rem;
+            display: flex;
+            gap: 0.8rem;
+            font-size: 1rem;
+        }
+        .numbered-marathi li::before {
+            content: counter(marathi-counter) ".";
+            color: #d4af37;
+            font-weight: 600;
+            min-width: 28px;
+        }
+
+        /* ========= FOOD MENU: CARDS WITH IMAGES ========= */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .food-card {
+            background: #15171e;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2c34;
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.5);
+        }
+        .food-card:hover {
+            transform: translateY(-6px);
+            border-color: #d4af37;
+            box-shadow: 0 25px 30px -12px rgba(212,175,55,0.2);
+        }
+        .food-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .food-card:hover .food-img {
+            transform: scale(1.02);
+        }
+        .food-info {
+            padding: 1.2rem;
+        }
+        .food-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #f3efdf;
+        }
+        .food-desc {
+            font-size: 0.8rem;
+            color: #b6aa85;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            border: 1px solid #2c2c2c;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========= PREMIUM INQUIRY FORM (GLASSMORPHISM) ========= */
+        .form-container {
+            max-width: 650px;
+            margin: 2rem auto;
+        }
+
+        .glass-form {
+            background: rgba(18, 18, 24, 0.8);
+            backdrop-filter: blur(16px);
+            border-radius: 36px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .form-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #fff;
+        }
+
+        .form-header .gold-accent {
+            color: #d4af37;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .input-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-emoji {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        textarea ~ .icon-emoji {
+            top: 1.2rem;
+            transform: none;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            background: rgba(10, 10, 14, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            font-size: 0.9rem;
+            color: #f0f0f0;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        textarea {
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background: rgba(15, 15, 22, 0.9);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37 0%, #b88d1a 100%);
+            border: none;
+            padding: 0.9rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            color: #0a0a0a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.5);
+        }
+
+        .error-input {
+            border-color: #ff4d4d !important;
+            box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2) !important;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1e1e2a;
+            backdrop-filter: blur(12px);
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            color: #d4af37;
+            font-weight: 500;
+            border: 1px solid #d4af37;
+            opacity: 0;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .contact-info {
+            text-align: center;
+            background: #0e0e12;
+            padding: 1.5rem;
+            border-radius: 28px;
+            margin: 2rem 0;
+        }
+
+        .float-wa {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: 0.2s;
+        }
+        .float-wa:hover {
+            transform: scale(1.08);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #222;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .main-heading { font-size: 2.4rem; }
+            .premium-btn { padding: 0.75rem 1.6rem; font-size: 1rem; }
+            .brand-hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .form-row { grid-template-columns: 1fr; gap: 0.8rem; }
+            .toast-message { white-space: normal; width: 85%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HOMEPAGE -->
+<div id="homepage" class="homepage">
+    <div class="hero-content">
+        <h1 class="main-heading">Premium Catering Experience</h1>
+        <p class="subheading">Select Your Service</p>
+        <div class="btn-group">
+            <button class="premium-btn" id="btnMaa">Maa Saheb Events</button>
+            <button class="premium-btn" id="btnGanu">Ganu's Kitchen</button>
+        </div>
+        <div style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.6;">✦ Royal Taste • Grand Celebrations ✦</div>
+    </div>
+</div>
+
+<!-- ================= MAA SAHEB EVENTS ================= -->
+<div id="maaBrand" class="brand-section">
+    <div class="container">
+        <button class="back-home" id="backMaa">← Back to Home</button>
+        
+        <div class="brand-hero" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/3162335/pexels-photo-3162335.jpeg?auto=compress&cs=tinysrgb&w=1400'); background-size: cover;">
+            <div class="brand-hero-overlay">
+                <h1>Maa Saheb Events</h1>
+                <p class="gold">Where Tradition Meets Elegance</p>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <h2 class="gold">About Maa Saheb</h2>
+            <p>With over a decade of crafting royal weddings, Maa Saheb Events delivers authentic Maharashtrian & pan-Indian culinary journeys. We specialize in ritual perfection, lavish buffets, and unparalleled hospitality.</p>
+        </div>
+
+        <!-- SERVICES : PURE TEXT LIST -->
+        <h2 class="section-title">📜 Ceremonial Services</h2>
+        <div class="services-pure-list">
+            <div class="service-cat"><h3>✦ Traditional Services (विधी)</h3>
+                <ul class="simple-list numbered-marathi"><li>कुंकुम तिलक समारंभ</li><li>साखरपुडा (Engagement Rituals)</li><li>हळदी – उटणे सोहळा</li><li>लग्न विधी</li><li>गृहप्रवेश</li></ul>
+            </div>
+            <div class="service-cat"><h3>🎺 Band & Music</h3>
+                <ul class="simple-list"><li>Royal Wedding Brass Band</li><li>Dhol Tasha Pathak</li><li>Live Shehnai & Classical</li><li>Premium DJ & Lighting</li></ul>
+            </div>
+            <div class="service-cat"><h3>📱 Digital Services</h3>
+                <ul class="simple-list"><li>Wedding Photography & Cinematography</li><li>Live Streaming</li><li>Custom Wedding Website</li></ul>
+            </div>
+            <div class="service-cat"><h3>🐎 Horse & Procession</h3>
+                <ul class="simple-list"><li>Royal Ghodi Sajavat</li><li>Wedding Chadhra & Sword</li><li>Baraat Procession Management</li></ul>
+            </div>
+            <div class="service-cat"><h3>📦 Catering Packages</h3>
+                <ul class="simple-list numbered-marathi"><li>Platinum Maharaja Thali – 9 Course</li><li>Gold Wedding Buffet</li><li>Silver Traditional Meal</li><li>Live Counters</li></ul>
+            </div>
+        </div>
+
+        <!-- FOOD MENU CARDS -->
+        <h2 class="section-title">🍽️ Signature Menu</h2>
+        <div class="food-grid">
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400" alt="breakfast"><div class="food-info"><div class="food-name">नाश्ता (Breakfast)</div><div class="food-desc">Sabudana Vada, Kothimbir Vadi</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&cs=tinysrgb&w=400" alt="rice"><div class="food-info"><div class="food-name">राईस (Rice)</div><div class="food-desc">Masale Bhaat, Veg Pulav</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/1596889/pexels-photo-1596889.jpeg?auto=compress&cs=tinysrgb&w=400" alt="dal"><div class="food-info"><div class="food-name">डाळ (Dal)</div><div class="food-desc">Dal Tadka, Amti, Varhadi Dal</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400" alt="bhaji"><div class="food-info"><div class="food-name">भाजी (Bhaji)</div><div class="food-desc">Bharli Vangi, Aloo Matar</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg?auto=compress&cs=tinysrgb&w=400" alt="roti"><div class="food-info"><div class="food-name">पोळी (Roti)</div><div class="food-desc">Bhakri, Puran Poli</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/11187704/pexels-photo-11187704.jpeg?auto=compress&cs=tinysrgb&w=400" alt="sweets"><div class="food-info"><div class="food-name">स्वीट (Sweets)</div><div class="food-desc">Gulab Jamun, Basundi</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/34096/ice-cream-scoop-sweet-cream.jpg?auto=compress&cs=tinysrgb&w=400" alt="icecream"><div class="food-info"><div class="food-name">Ice Cream</div><div class="food-desc">Kesar Pista, Mango</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/2089718/pexels-photo-2089718.jpeg?auto=compress&cs=tinysrgb&w=400" alt="chinese"><div class="food-info"><div class="food-name">Chinese</div><div class="food-desc">Veg Manchurian, Noodles</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/2338408/pexels-photo-2338408.jpeg?auto=compress&cs=tinysrgb&w=400" alt="chicken"><div class="food-info"><div class="food-name">Chicken / Mutton</div><div class="food-desc">Chicken Kolhapuri, Mutton Masala</div></div></div>
+        </div>
+
+        <!-- Gallery -->
+        <h2 class="section-title">📸 Memorable Moments</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=300" alt="decor"></div>
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/2253879/pexels-photo-2253879.jpeg?auto=compress&cs=tinysrgb&w=300" alt="catering"></div>
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/6592075/pexels-photo-6592075.jpeg?auto=compress&cs=tinysrgb&w=300" alt="food"></div>
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=300" alt="thali"></div>
+        </div>
+
+        <!-- PREMIUM INQUIRY FORM (INTEGRATED) -->
+        <h2 class="section-title">📞 Book Your Event</h2>
+        <div id="maaFormContainer" class="form-container">
+            <!-- Form will be dynamically rendered but we include static for both -->
+        </div>
+
+        <div class="contact-info">
+            <p>📍 Pune | Mumbai | Nashik | Pan India</p>
+            <p>📞 +91 98765 01234 | ✉️ hello@maasahebevents.com</p>
+            <p class="gold">✦ Royal Hospitality Since 2012 ✦</p>
+        </div>
+        <footer>Maa Saheb Events – Where every ritual is celebrated with grandeur</footer>
+    </div>
+</div>
+
+<!-- ================= GANU'S KITCHEN ================= -->
+<div id="ganuBrand" class="brand-section">
+    <div class="container">
+        <button class="back-home" id="backGanu">← Back to Home</button>
+
+        <div class="brand-hero" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/6275166/pexels-photo-6275166.jpeg?auto=compress&cs=tinysrgb&w=1400'); background-size: cover;">
+            <div class="brand-hero-overlay">
+                <h1>Ganu's Kitchen</h1>
+                <p class="gold">Authentic Homestyle • Bold Flavours</p>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <h2 class="gold">The Ganu's Story</h2>
+            <p>Ganu's Kitchen brings generations of Malvani & Kolhapuri recipes to your celebration. Pure spices, fresh ingredients, and heartwarming hospitality.</p>
+        </div>
+
+        <h2 class="section-title">🍛 Catering Packages</h2>
+        <div class="services-pure-list">
+            <div class="service-cat"><h3>📋 Signature Packages</h3>
+                <ul class="simple-list numbered-marathi"><li>Veg Grand Thali – 12 items</li><li>Non-Veg Feast</li><li>Seafood Special</li><li>Live Stations</li></ul>
+            </div>
+            <div class="service-cat"><h3>🎉 Event Services</h3>
+                <ul class="simple-list"><li>Wedding Catering</li><li>Birthday & Anniversaries</li><li>Corporate Lunches</li></ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">🔥 Ganu's Specialties</h2>
+        <div class="food-grid">
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/2284166/pexels-photo-2284166.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Misal"><div class="food-info"><div class="food-name">मिसळ पाव</div><div class="food-desc">Spicy Matki Misal</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Chicken"><div class="food-info"><div class="food-name">चिकन थाळी</div><div class="food-desc">Malvani Chicken</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/1279333/pexels-photo-1279333.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Mutton"><div class="food-info"><div class="food-name">मटण कोल्हापुरी</div><div class="food-desc">Authentic Mutton</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Biryani"><div class="food-info"><div class="food-name">मटण बिरयानी</div><div class="food-desc">Dum Biryani</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Seafood"><div class="food-info"><div class="food-name">बोम्बिल फ्राय</div><div class="food-desc">Crispy Bombil</div></div></div>
+            <div class="food-card"><img class="food-img" src="https://images.pexels.com/photos/2589459/pexels-photo-2589459.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Pav Bhaji"><div class="food-info"><div class="food-name">पाव भाजी</div><div class="food-desc">Buttery Street Food</div></div></div>
+        </div>
+
+        <h2 class="section-title">📸 Ganu's Creations</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/6287553/pexels-photo-6287553.jpeg?auto=compress&cs=tinysrgb&w=300" alt="chef"></div>
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg?auto=compress&cs=tinysrgb&w=300" alt="buffet"></div>
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/6646827/pexels-photo-6646827.jpeg?auto=compress&cs=tinysrgb&w=300" alt="counter"></div>
+            <div class="gallery-item"><img class="gallery-img" src="https://images.pexels.com/photos/6746883/pexels-photo-6746883.jpeg?auto=compress&cs=tinysrgb&w=300" alt="sweets"></div>
+        </div>
+
+        <h2 class="section-title">🍽️ Book Ganu's Kitchen</h2>
+        <div id="ganuFormContainer" class="form-container"></div>
+
+        <div class="contact-info">
+            <p>📍 Ganu's Kitchen – Baner, Karve Nagar, Pune</p>
+            <p>📞 +91 998877 6655 | ✉️ contact@ganuskitchen.com</p>
+            <p class="gold">#HomestyleRoyalty</p>
+        </div>
+        <footer>Ganu's Kitchen – Where every bite tells a story</footer>
+    </div>
+</div>
+
+<div class="float-wa" id="globalWhatsapp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.08 6.5 2.08 12c0 2.12.68 4.08 1.82 5.68L2 22l4.32-1.9c1.6.98 3.48 1.54 5.46 1.54 5.46 0 9.96-4.5 9.96-10s-4.5-10-9.96-10zM9.76 7.82c.14-.22.3-.22.44-.22.14 0 .28 0 .42.04.14.04.32.2.46.36.28.34.68.96.88 1.26.1.16.1.38 0 .56-.08.14-.18.28-.28.38-.1.1-.18.22-.28.36-.1.12-.2.24-.08.4.12.16.5.86 1.1 1.4.74.68 1.36.9 1.56.98.12.06.28.04.38-.08.1-.12.44-.52.58-.74.14-.22.28-.2.46-.12.18.08 1.1.52 1.3.62.18.1.3.16.34.26.04.1.04.5-.12.94-.16.44-.9.88-1.26.96-.3.06-.6.04-.88-.06-.36-.12-1.2-.5-2.34-1.54-1.12-1.02-1.8-2.22-1.98-2.58-.18-.36-.02-.56.12-.74.12-.16.28-.36.4-.48.12-.12.16-.22.22-.36.06-.14 0-.28-.04-.4-.04-.12-.42-1-.62-1.38-.18-.36-.36-.3-.5-.3h-.44c-.14 0-.36.04-.56.22-.2.18-.8.8-.8 1.98 0 1.18.84 2.32.96 2.48.12.16 1.62 2.58 3.96 3.54.56.22 1.02.36 1.38.46.58.16 1.12.14 1.54.06.48-.08.96-.4 1.22-.84.26-.44.34-.86.38-1.02.04-.16.02-.3-.06-.38-.08-.08-.24-.16-.42-.26-.18-.1-1.1-.52-1.28-.58-.18-.06-.3-.02-.42.1-.12.12-.5.64-.64.78-.14.14-.28.18-.46.1-.18-.08-.76-.28-1.44-.88-.68-.6-1.12-1.34-1.26-1.56-.14-.22-.02-.36.1-.48.1-.1.24-.28.36-.42.12-.14.16-.24.2-.4.04-.16 0-.3-.04-.4-.04-.1-.42-1.02-.58-1.4-.14-.36-.28-.3-.4-.3h-.4c-.12 0-.32.04-.48.2z"/></svg>
+</div>
+
+<div id="toastMsg" class="toast-message">✨ Redirecting to WhatsApp...</div>
+
+<script>
+    // Brand configuration
+    const BRANDS = {
+        maa: { name: "Maa Saheb Events", phone: "919876501234" },
+        ganu: { name: "Ganu's Kitchen", phone: "919988776655" }
+    };
+
+    let currentBrand = "maa";
+
+    // Form HTML template
+    function getFormHTML() {
+        return `
+            <div class="glass-form">
+                <div class="form-header">
+                    <h3>Book <span class="gold-accent">Premium Catering</span></h3>
+                    <p style="font-size:0.8rem; opacity:0.7;">Fill details & get instant quote</p>
+                </div>
+                <form class="inquiry-form">
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">👤</span><input type="text" class="fullName" placeholder="Full Name" required></div></div>
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">📞</span><input type="tel" class="phone" placeholder="Phone Number" required></div></div>
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">🎉</span><select class="eventType"><option value="" disabled selected>Event Type</option><option>Wedding</option><option>Birthday</option><option>Corporate</option><option>Engagement</option><option>Housewarming</option><option>Other</option></select></div></div>
+                    <div class="form-row"><div class="form-group"><div class="input-icon"><span class="icon-emoji">👥</span><input type="number" class="guests" placeholder="Number of Guests" min="1"></div></div>
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">📅</span><input type="date" class="eventDate"></div></div></div>
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">📍</span><input type="text" class="location" placeholder="Event Location"></div></div>
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">🍽️</span><select class="cateringType"><option value="" disabled selected>Catering Type</option><option>Veg</option><option>Non-Veg</option><option>Both</option></select></div></div>
+                    <div class="form-group"><div class="input-icon"><span class="icon-emoji">💬</span><textarea class="requirements" rows="2" placeholder="Special requirements..."></textarea></div></div>
+                    <button type="submit" class="submit-btn">✨ Send Inquiry on WhatsApp ✨</button>
+                </form>
+            </div>
+        `;
+    }
+
+    // Inject forms
+    document.getElementById('maaFormContainer').innerHTML = getFormHTML();
+    document.getElementById('ganuFormContainer').innerHTML = getFormHTML();
+
+    // Helper: show toast
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.style.background = isError ? '#2a1a1a' : '#1e1e2a';
+        toast.style.borderColor = isError ? '#ff4d4d' : '#d4af37';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Format date
+    function formatDate(dateStr) {
+        if (!dateStr) return "Not specified";
+        const d = new Date(dateStr);
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    // Setup form handler for a specific container and brand
+    function setupFormHandler(containerId, brandKey) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const form = container.querySelector('.inquiry-form');
+        if (!form) return;
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullName = form.querySelector('.fullName').value.trim();
+            const phone = form.querySelector('.phone').value.trim();
+            const eventType = form.querySelector('.eventType').value;
+            const guests = form.querySelector('.guests').value;
+            const eventDate = form.querySelector('.eventDate').value;
+            const location = form.querySelector('.location').value.trim();
+            const cateringType = form.querySelector('.cateringType').value;
+            const requirements = form.querySelector('.requirements').value.trim() || "No special requirements";
+
+            // Validation
+            if (!fullName) { showToast("Full Name is required", true); return; }
+            if (!phone || !/^[0-9]{10,15}$/.test(phone)) { showToast("Valid phone number required", true); return; }
+            if (!eventType) { showToast("Select Event Type", true); return; }
+            if (!guests || guests < 1) { showToast("Number of guests required", true); return; }
+            if (!eventDate) { showToast("Select Event Date", true); return; }
+            if (!location) { showToast("Event Location required", true); return; }
+            if (!cateringType) { showToast("Select Catering Type", true); return; }
+
+            const brand = BRANDS[brandKey];
+            const formattedDate = formatDate(eventDate);
+            let message = `Hello ${brand.name},%0A%0A`;
+            message += `Name: ${encodeURIComponent(fullName)}%0A`;
+            message += `Phone: ${encodeURIComponent(phone)}%0A`;
+            message += `Event: ${encodeURIComponent(eventType)}%0A`;
+            message += `Guests: ${encodeURIComponent(guests)}%0A`;
+            message += `Date: ${encodeURIComponent(formattedDate)}%0A`;
+            message += `Location: ${encodeURIComponent(location)}%0A`;
+            message += `Catering: ${encodeURIComponent(cateringType)}%0A`;
+            message += `Message: ${encodeURIComponent(requirements)}%0A`;
+            
+            const waUrl = `https://wa.me/${brand.phone}?text=${message}`;
+            showToast("✨ Opening WhatsApp...");
+            setTimeout(() => window.open(waUrl, '_blank'), 300);
+        });
+    }
+
+    // Setup both forms
+    setupFormHandler('maaFormContainer', 'maa');
+    setupFormHandler('ganuFormContainer', 'ganu');
+
+    // Navigation logic
+    const homepageDiv = document.getElementById('homepage');
+    const maaDiv = document.getElementById('maaBrand');
+    const ganuDiv = document.getElementById('ganuBrand');
+
+    function showBrand(brand) {
+        homepageDiv.classList.add('fade-out');
+        setTimeout(() => {
+            homepageDiv.style.display = 'none';
+            maaDiv.classList.remove('active');
+            ganuDiv.classList.remove('active');
+            if (brand === 'maa') maaDiv.classList.add('active');
+            else ganuDiv.classList.add('active');
+            window.scrollTo(0, 0);
+        }, 500);
+    }
+
+    document.getElementById('btnMaa').onclick = () => showBrand('maa');
+    document.getElementById('btnGanu').onclick = () => showBrand('ganu');
+    document.getElementById('backMaa').onclick = () => { homepageDiv.style.display = 'flex'; homepageDiv.classList.remove('fade-out'); maaDiv.classList.remove('active'); };
+    document.getElementById('backGanu').onclick = () => { homepageDiv.style.display = 'flex'; homepageDiv.classList.remove('fade-out'); ganuDiv.classList.remove('active'); };
+
+    // Floating WhatsApp
+    document.getElementById('globalWhatsapp').addEventListener('click', () => {
+        let activeBrand = maaDiv.classList.contains('active') ? 'maa' : (ganuDiv.classList.contains('active') ? 'ganu' : null);
+        let number = activeBrand === 'maa' ? '919876501234' : (activeBrand === 'ganu' ? '919988776655' : '919876501234');
+        window.open(`https://wa.me/${number}?text=Hello%20I%20need%20catering%20details`, '_blank');
+    });
+</script>
+</body>
+</html>
